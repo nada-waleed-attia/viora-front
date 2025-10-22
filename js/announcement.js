@@ -120,6 +120,9 @@
   }
 
   function init(){
+    const allowPages = ['viora.html'];
+    const current = (location.pathname.split('/').pop() || '').toLowerCase();
+    if (!allowPages.includes(current)) return;
     injectStyles();
     const bar = createBar();
     if (!bar) return;
