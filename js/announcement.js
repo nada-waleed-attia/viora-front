@@ -22,7 +22,9 @@
       .announcement-bar {
         position: fixed;
         top: 0; left: 0; right: 0;
-        height: ${BAR_HEIGHT}px;
+        /* Support iOS safe area so the bar isn't hidden under the notch */
+        padding-top: env(safe-area-inset-top, 0px);
+        height: calc(${BAR_HEIGHT}px + env(safe-area-inset-top, 0px));
         background: #1e2326;
         color: #f1cd89;
         z-index: 2000;
@@ -71,7 +73,7 @@
         0% { transform: translate3d(0,0,0); }
         100% { transform: translate3d(-50%,0,0); }
       }
-      .has-ann-bar .navbar.fixed-top { top: ${BAR_HEIGHT}px !important; }
+      .has-ann-bar .navbar.fixed-top { top: calc(${BAR_HEIGHT}px + env(safe-area-inset-top, 0px)) !important; }
       @media(max-width:576px){
         .announcement-msg{font-size:14px;margin-inline:24px}
         .announcement-track{animation-duration: 45s}
@@ -120,8 +122,16 @@
   }
 
   function init(){
-    const allowPages = ['viora.html'];
-    const current = (location.pathname.split('/').pop() || '').toLowerCase();
+    const allowPages = ['viora.html','viora','index.html',''];
+    let current = (location.pathname.split('/').pop() || '').toLowerCase();
+    // strip query/hash if present
+    if (current.includes('?')) current = current.split('?')[0];
+    if (current.includes('#')) current = current.split('#')[0];
+    // handle trailing slash (e.g., '/viora/' -> '') by peeking previous segment
+    if (!current) {
+      const parts = location.pathname.split('/').filter(Boolean);
+      current = (parts[parts.length - 1] || '').toLowerCase();
+    }
     if (!allowPages.includes(current)) return;
     injectStyles();
     const bar = createBar();
