@@ -335,7 +335,12 @@ body {
   min-height: 100vh;
   transition: background-position 0.3s ease-out;
   will-change: background-position;
-  padding-top: 70px; /* Height of navbar */
+  padding-top: 64px; /* Slightly reduced to bring content closer */
+}
+
+/* Prevent horizontal scrolling globally */
+html, body {
+  overflow-x: hidden;
 }
 
 /* h1 */
@@ -639,6 +644,16 @@ body {
 .header .links {
     margin-left:80%;
 }
+@media (max-width: 767px){
+  .header .links{
+    margin-left: 0;
+  }
+  .header .links ul{
+    right: 0;
+    left: auto;
+    max-width: 100%;
+  }
+}
 /* start services */
 .services {
     padding-top: 100px;
@@ -842,11 +857,11 @@ margin: 0;
 .contact {
     background-color: #f6f6f6;
     position: relative;
-    width: 100vw;
-    left: 50%;
-    right: 50%;
-    margin-left: -50vw;
-    margin-right: -50vw;
+    width: 100%;
+    left: auto;
+    right: auto;
+    margin-left: 0;
+    margin-right: 0;
 }
 .contact .info{
     padding-top: var(--section-padding);
@@ -905,18 +920,36 @@ margin: 0;
 @media (max-width: 768px) {
     /* Body and general */
     body {
-        padding-top: 60px;
+        padding-top: 92px; /* Extra space to fully clear the fixed navbar */
         overflow-x: hidden;
+    }
+
+    .navbar {
+        margin-top: 0; /* avoid overlapping content */
     }
     
     /* Logo */
     .logo-img {
-        max-width: 80px;
+        max-width: 84px;
     }
-    
+
+    /* Place logo and burger icon clearly side-by-side */
     .logo-container {
-        margin-top: 10px;
-        margin-bottom: 10px;
+        margin-top: 76px; /* lowered further per request */
+        margin-bottom: 12px;
+        padding: 0 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    /* Ensure the 3 bars are visible and thick enough */
+    .header .links { margin-left: 0; }
+    .header .links .icon { width: 28px; }
+    .header .links .icon span {
+        background-color: var(--main-color);
+        height: 3px;
     }
     
     /* Bold titles */
